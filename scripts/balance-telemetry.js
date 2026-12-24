@@ -28,8 +28,10 @@ let cachedPrestigeScoreFn = null;
 function getPrestigeScoreFn() {
   if (cachedPrestigeScoreFn) return cachedPrestigeScoreFn;
 
-  const context = vm.createContext({ window: {} });
+  // Load scoring functions without registering a browser UI startup callback.
+  const context = vm.createContext({ window: {}, document: { addEventListener() {} } });
   loadBrowserFile('public/config.js', context);
+  loadBrowserFile('public/board-data.js', context);
   loadBrowserFile('public/game.js', context);
 
   const prestigeScoreFn = vm.runInContext('getPrestigeScore', context);
